@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sky Map Wrapped 2026</title>
+<meta name="description" content="A new-year growth audit for Sky Map from Adapty: your sky, your prices and five ideas for 2027.">
+<meta property="og:title" content="Sky Map, your 2026 is wrapped">
+<meta property="og:description" content="Your sky, your prices and five ideas for 2027. A new-year growth audit from Adapty.">
+<meta property="og:image" content="https://eddieatadapty.github.io/horus-sky-map-flow-rebuild/assets/wrapped/sky-map-wrapped-og.png">
+<meta property="og:url" content="https://eddieatadapty.github.io/horus-sky-map-flow-rebuild/wrapped.html">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eddieatadapty.github.io/horus-sky-map-flow-rebuild/assets/wrapped/sky-map-wrapped-og.png">
+<link rel="icon" href="assets/brand/appstore-icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Sky Map's own colours (brand.json: #030512 night, #202129 cards, #5ae0fc cyan, #8a70ff violet, #281f57 event chip,
+     #170f3e deep violet, #b5f1fe) + festive gold. Turkish team, US market: a new-year gift under their night sky.
+     No Christmas iconography: no snow, pine, holly or candy stripes. */
+  --pink:#281F57; --pink3:#170F3E; --pink2:#B5F1FE; --blush:#EFEBFF; --navy:#030512; --navy2:#0B0F2A; --night:#030512;
+  --purple:#8A70FF; --teal:#5AE0FC; --rose:#5AE0FC; --buff:#8A70FF; --ink:#030512; --paper:#F5F3FF; --snow:#FFFFFF;
+  --pine:#10152F; --pine2:#202129; --gold:#E2B85A; --gold2:#A8823A; --gold3:#F7DE99;
+  --sans:'Inter',-apple-system,system-ui,sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--night);color:var(--snow);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ───────── gift scene ───────── */
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 100%,#281F57 0%,var(--navy2) 52%,var(--night) 100%);overflow:hidden}
+.bokeh{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bokeh i{position:absolute;border-radius:50%;filter:blur(18px);opacity:.26;background:var(--c);animation:drift var(--t) ease-in-out infinite alternate}
+@keyframes drift{to{translate:var(--dx) var(--dy)}}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.garland{position:absolute;top:0;left:0;right:0;height:96px;pointer-events:none;z-index:1}
+.garland svg{position:absolute;left:0;top:0}
+.bulb{position:absolute;width:11px;height:15px;border-radius:50% 50% 45% 45%;transform:translate(-50%,-1px);
+  background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:lighton .5s var(--on,0s) both,twinkle var(--t,1.6s) ease-in-out calc(var(--on,0s) + .5s) infinite}
+.bulb::before{content:"";position:absolute;left:3px;top:-4px;width:5px;height:5px;background:#3a2a20;border-radius:1px}
+@keyframes lighton{from{opacity:.12;box-shadow:none;filter:grayscale(1)}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.4;box-shadow:0 0 4px 1px var(--c)}}
+.drift{position:absolute;left:0;right:0;bottom:0;height:92px;pointer-events:none;z-index:1}
+.drift svg{width:100%;height:100%;display:block}
+.bar{position:absolute;bottom:14px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;z-index:3;font-size:13px;font-weight:700;color:var(--snow)}
+.bar .brand{opacity:.85}
+.bar .skip{text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.4)}
+.bar .right{display:flex;align-items:center;gap:14px}
+.seg{display:inline-flex;border-radius:99px;padding:3px;gap:2px;background:rgba(255,255,255,.12)}
+.seg button{font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;letter-spacing:.04em;opacity:.75;color:var(--snow)}
+.seg button[aria-pressed="true"]{background:var(--snow);color:var(--pink3);opacity:1}
+@media (max-width:520px){.bar .brand{display:none}.bar{justify-content:flex-end}}
+.wm2{display:inline-flex;align-items:center;gap:.45em;font-weight:800;letter-spacing:-.01em;text-transform:none}
+.wm2 img{height:1.5em;width:1.5em;border-radius:.36em;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.intro{position:relative;z-index:2;text-align:center;padding:0 20px;margin-top:56px}
+.kick{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;flex-direction:column;align-items:center;gap:14px}
+.kick .wm2{font-size:20px;color:var(--snow);letter-spacing:-.01em}
+.intro h1{font-weight:800;font-size:clamp(40px,6.6vw,84px);line-height:.95;letter-spacing:-.035em;margin:14px 0 14px}
+.intro h1 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--gold3);letter-spacing:-.01em;font-size:1.12em}
+.intro p{font-size:clamp(15px,1.5vw,18px);opacity:.85;max-width:30em;margin:0 auto;line-height:1.45}
+
+.giftwrap{position:relative;z-index:2;margin-top:clamp(24px,5vh,56px);width:300px;height:280px;display:flex;justify-content:center;align-items:flex-end}
+.dropin{animation:dropin 1.1s cubic-bezier(.3,1.5,.5,1) .25s both}
+@keyframes dropin{from{transform:translateY(-110vh) rotate(-8deg)}}
+.gift{position:relative;font-size:var(--gs,17px);width:16em;height:14em;cursor:pointer;outline:none;
+  animation:wiggle 3.2s ease-in-out 1.6s infinite;transform-origin:50% 100%}
+.gift:focus-visible{outline:3px solid var(--gold);outline-offset:8px;border-radius:12px}
+.gift:hover .g-lid{transform:translateY(-.5em) rotate(-2deg)}
+@keyframes wiggle{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(-4deg)}70%{transform:rotate(4deg)}74%{transform:rotate(-3deg)}78%{transform:rotate(2deg)}82%{transform:rotate(0)}}
+.g-shadow{position:absolute;left:.5em;right:.5em;bottom:-.9em;height:1.6em;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+.g-box,.g-lid{background-color:var(--pink)}
+.g-box{position:absolute;left:1em;bottom:0;width:14em;height:9.6em;border-radius:.5em;overflow:hidden;
+  background-image:var(--pat-paper),linear-gradient(180deg,#8A70FF 0%,#281F57 100%);background-size:4.4em 4.4em,auto;
+  box-shadow:inset 0 -1.2em 1.6em rgba(0,0,0,.2),0 .6em 1.4em rgba(0,0,0,.35)}
+.rib-v{position:absolute;top:0;bottom:0;left:50%;width:2.3em;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--gold2),var(--gold) 30%,#F7DE99 50%,var(--gold) 70%,var(--gold2))}
+.rib-h{position:absolute;left:0;right:0;top:42%;height:2.1em;
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 30%,#F7DE99 50%,var(--gold) 70%,var(--gold2))}
+.g-lid{position:absolute;left:0;bottom:9.2em;width:16em;height:3.3em;border-radius:.45em;z-index:3;
+  background-image:var(--pat-paper),linear-gradient(180deg,#9D87FF,#6E56E0);background-size:4.4em 4.4em,auto;
+  box-shadow:0 .35em .6em rgba(0,0,0,.35);transition:transform .25s ease}
+.cap{position:absolute;left:-.35em;right:-.35em;top:-.75em;height:1.9em;z-index:1;filter:drop-shadow(0 .12em .1em rgba(0,0,0,.18))}
+.bow{position:absolute;left:50%;bottom:2.8em;width:8.4em;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 .2em .2em rgba(0,0,0,.3))}
+.g-tag{position:absolute;right:-2.6em;top:5.4em;z-index:4;background:var(--snow);color:var(--ink);font-size:.62em;font-weight:700;
+  padding:.7em .9em .7em 1.5em;border-radius:.3em .5em .5em .3em;transform:rotate(11deg);line-height:1.3;box-shadow:0 .3em .6em rgba(0,0,0,.3);
+  clip-path:polygon(.9em 0,100% 0,100% 100%,.9em 100%,0 50%)}
+.g-tag::before{content:"";position:absolute;left:.7em;top:50%;width:.45em;height:.45em;margin-top:-.22em;border-radius:50%;background:var(--navy2)}
+.g-tag b{display:block;font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.4em;color:var(--pink)}
+.hint{position:relative;z-index:2;margin-top:30px;margin-bottom:70px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hint button{background:var(--snow);color:var(--pink3);font-weight:800;font-size:16px;padding:14px 26px;border-radius:999px;
+  box-shadow:0 10px 30px rgba(90,224,252,.35);animation:pulse 2s ease-in-out infinite}
+.hint button:hover{background:var(--gold3)}
+.hint small{font-size:12.5px;opacity:.7}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+
+.rays{position:absolute;left:50%;bottom:120px;width:620px;height:620px;margin-left:-310px;margin-bottom:-310px;pointer-events:none;
+  opacity:0;transform:scale(.1);transition:opacity .5s,transform .8s cubic-bezier(.2,.9,.3,1)}
+.rays svg{width:100%;height:100%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mini{position:absolute;left:50%;bottom:90px;width:108px;height:138px;margin-left:-54px;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;
+  opacity:0;transform:translateY(20px) scale(.3);transition:transform .7s cubic-bezier(.2,1.5,.4,1),opacity .3s;box-shadow:0 14px 30px rgba(0,0,0,.35);z-index:1}
+.mini b{font-weight:900;font-size:34px;line-height:.9;letter-spacing:-.04em;white-space:nowrap}
+.mini span{font-size:11.5px;font-weight:700;line-height:1.15;margin-top:6px}
+.mini.m1{background:var(--navy);color:var(--snow)} .mini.m1 b{color:var(--gold)}
+.mini.m2{background:var(--rose);color:var(--navy)}
+.mini.m3{background:var(--snow);color:var(--ink);width:124px;margin-left:-62px} .mini.m3 b{color:var(--pink);font-size:24px}
+.scene.opened .gift{animation:none}
+.scene.opened .g-lid{transform:translate(-3em,-11em) rotate(-30deg);opacity:0;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .4s .45s}
+.scene.opened .rays{opacity:.9;transform:scale(1)}
+.scene.opened .mini{opacity:1}
+.scene.opened .mini.m1{transform:translate(-124px,-150px) rotate(-12deg);transition-delay:.25s}
+.scene.opened .mini.m2{transform:translate(0,-190px) rotate(2deg);transition-delay:.35s}
+.scene.opened .mini.m3{transform:translate(124px,-140px) rotate(12deg);transition-delay:.45s}
+.scene.opened .hint,.scene.opened .intro{opacity:.15;transition:opacity .5s}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+
+/* ───────── story ───────── */
+.storywrap{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
+  background:rgba(3,5,18,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.storywrap.on{opacity:1;visibility:visible}
+.story{--H:min(92vh,880px);height:var(--H);width:calc(var(--H)*9/16);max-width:100vw;position:relative;border-radius:22px;overflow:hidden;
+  container-type:size;transform:scale(.6) translateY(30%);transition:transform .6s cubic-bezier(.2,.9,.25,1);box-shadow:0 40px 100px rgba(0,0,0,.6);
+  user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.storywrap.on .story{transform:none}
+.side{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;background:rgba(247,250,251,.12);display:grid;place-items:center;z-index:2;font-size:22px}
+.side:hover{background:rgba(247,250,251,.22)}
+.side.prev{right:calc(50% + var(--sw)/2 + 20px)} .side.next{left:calc(50% + var(--sw)/2 + 20px)}
+@media (max-width:640px){
+  .story{--H:100dvh;width:100vw;height:100dvh;border-radius:0}
+  .side{display:none}
+}
+#ssnow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.bars{position:absolute;top:3cqw;left:3.6cqw;right:3.6cqw;display:flex;gap:1cqw;z-index:6}
+.pb{flex:1;height:.75cqw;min-height:3px;border-radius:9px;background:rgba(255,255,255,.32);overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:#fff;border-radius:9px}
+.shead{position:absolute;top:6.4cqw;left:4.4cqw;right:3cqw;display:flex;align-items:center;gap:1.6cqw;z-index:6;font-size:3.3cqw;font-weight:700}
+.pmark{width:5.6cqw;height:5.6cqw;flex:none;border-radius:50%;box-shadow:0 0 0 .5cqw rgba(255,255,255,.85)}
+.shead .wm{font-weight:800;font-size:4cqw;letter-spacing:-.01em;margin-right:1cqw}
+.shead .sp{flex:1}
+.shead .ttl{white-space:nowrap;opacity:.85}
+.shead .seg{background:rgba(255,255,255,.16);padding:.6cqw}
+.shead .seg button{font-size:2.8cqw;padding:1cqw 2.2cqw;opacity:.8;color:inherit}
+.shead .seg button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.story.light .shead .seg{background:rgba(3,5,18,.08)}
+.story.light .shead .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+@container (max-width:470px){.shead .ttl{display:none}}
+.shead > button{width:8.4cqw;height:8.4cqw;border-radius:50%;display:grid;place-items:center;font-size:4cqw}
+.shead > button:hover{background:rgba(255,255,255,.14)}
+.story.light .pb{background:rgba(3,5,18,.16)} .story.light .pb i{background:var(--ink)}
+.story.light .shead{color:var(--ink)}
+.taps{position:absolute;inset:0;z-index:1}
+
+.card{position:absolute;inset:0;padding:19cqw 7.5cqw 8cqw;display:flex;flex-direction:column;overflow:hidden;
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;pointer-events:none}
+.card.on{opacity:1;visibility:visible}
+.card a,.card button{pointer-events:auto}
+.card > *{position:relative;z-index:2}
+.card > .deco{position:absolute;inset:0;z-index:0;pointer-events:none}
+.card::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:var(--pat);background-size:var(--ps,22cqw);opacity:var(--po,.14)}
+.bg-pink{background:radial-gradient(120% 80% at 80% 0%,#3A2D7A 0%,#281F57 60%);color:#fff;--pat:var(--pat-snow);--po:.3}
+.bg-navy{background:var(--navy);color:var(--snow);--pat:var(--pat-snow);--po:.35}
+.bg-night{background:radial-gradient(130% 80% at 50% 0%,#170F3E 0%,#030512 70%);color:var(--snow);--pat:var(--pat-stars);--po:.16}
+.bg-paper{background:var(--paper);color:var(--ink);--pat:var(--pat-holly);--po:.5;--ps:30cqw}
+.bg-purple{background:var(--purple);color:#fff;--pat:var(--pat-stars);--po:.16}
+.bg-gold{background:var(--gold);color:var(--navy2);--pat:var(--pat-holly);--po:.5;--ps:30cqw}
+.card > .band{position:absolute;z-index:0;pointer-events:none;width:90cqw;height:8cqw;background:linear-gradient(180deg,var(--gold2),var(--gold) 30%,var(--gold3) 50%,var(--gold) 70%,var(--gold2));
+  box-shadow:0 1cqw 2cqw rgba(0,0,0,.12)}
+.lbl{font-size:3.4cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.h{font-weight:800;font-size:10.4cqw;line-height:.98;letter-spacing:-.035em}
+.h em,.p em{font-family:var(--serif);font-style:italic;font-weight:700;letter-spacing:0;font-size:1.1em}
+.p{font-size:4.5cqw;line-height:1.36;font-weight:500}
+.giant{font-weight:900;line-height:.78;letter-spacing:-.07em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:1.4cqw;font-weight:800;font-size:3.6cqw;padding:1.6cqw 3cqw;border-radius:99px}
+.src{font-size:2.9cqw;opacity:.7;line-height:1.35}
+.mt1{margin-top:3cqw}.mt2{margin-top:5cqw}.mt3{margin-top:8cqw}.auto{margin-top:auto}
+.card.on .rv{animation:rise .75s cubic-bezier(.2,.85,.2,1) both;animation-delay:calc(var(--d,0)*1ms)}
+@keyframes rise{from{opacity:0;transform:translateY(7cqw)}}
+.card.on .pop{animation:pop .8s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--d,0)*1ms)}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}}
+.spinme{animation:spin 30s linear infinite}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -1.6cqw}}
+
+.c1 .h{font-size:13cqw}
+.c1 .tagline{font-family:var(--serif);font-style:italic;font-weight:700;font-size:7cqw;line-height:1.1;color:var(--gold3)}
+.c1 .h{font-size:11.6cqw}
+@container (min-aspect-ratio:9/17){.c1 .fan{height:50cqw}.c1 .fan img{width:26cqw}.c1 .fan img:nth-child(2){left:28cqw}.c1 .fan img:nth-child(3){left:56cqw}}
+.fan{position:relative;height:62cqw;margin-top:auto}
+.fan img{position:absolute;bottom:0;width:30cqw;border-radius:3.4cqw;box-shadow:0 3cqw 6cqw rgba(0,0,0,.35)}
+.fan img:nth-child(1){left:0;transform:rotate(-9deg)}
+.fan img:nth-child(2){left:27cqw;bottom:5cqw;z-index:2;transform:rotate(1deg)}
+.fan img:nth-child(3){left:54cqw;transform:rotate(9deg)}
+.rows{list-style:none;margin-top:4cqw;display:flex;flex-direction:column;gap:3cqw}
+.rows li{display:flex;align-items:baseline;gap:4cqw;border-top:.35cqw solid rgba(247,250,251,.18);padding-top:3cqw}
+.rows .n{font-weight:900;font-size:9.6cqw;line-height:.8;letter-spacing:-.05em;color:var(--gold);width:24cqw;flex:none;font-variant-numeric:tabular-nums}
+.rows li > span:last-child{font-size:4.3cqw;line-height:1.3;font-weight:600}
+.more{margin-top:4cqw;font-size:3.7cqw;line-height:1.35;font-weight:600;background:rgba(247,250,251,.1);border-radius:3cqw;padding:3cqw 3.6cqw}
+.more b{color:var(--gold3)}
+.ideas{list-style:none;margin-top:5cqw;display:flex;flex-direction:column}
+.ideas li{display:flex;align-items:center;gap:3cqw;padding:3cqw 0;border-top:.35cqw solid rgba(3,5,18,.14)}
+.ideas li:last-child{border-bottom:.35cqw solid rgba(3,5,18,.14)}
+.ideas .n{font-weight:900;font-size:4cqw;color:var(--pink);width:6cqw;flex:none}
+.ideas b{flex:1;font-weight:700;font-size:4.3cqw;line-height:1.15;letter-spacing:-.01em}
+.ideas i{font-style:normal;font-weight:800;font-size:3.1cqw;line-height:1.2;text-align:right;white-space:nowrap;background:var(--navy);color:var(--snow);padding:1cqw 2.2cqw;border-radius:2.4cqw;flex:none}
+.shot{position:absolute;z-index:1;width:40cqw;right:-3cqw;bottom:-30cqw;border-radius:4cqw;transform:rotate(6deg);border:1.2cqw solid #fff;box-shadow:0 4cqw 8cqw rgba(0,0,0,.25)}
+.phone{position:absolute;z-index:1;width:44cqw;right:-4cqw;bottom:-14cqw;transform:rotate(-7deg);border-radius:5cqw;filter:drop-shadow(0 4cqw 6cqw rgba(0,0,0,.45))}
+.team{position:absolute;z-index:1;width:34cqw;right:-2cqw;bottom:-2cqw;border-radius:4cqw;transform:rotate(5deg);border:1cqw solid #fff;box-shadow:0 3cqw 6cqw rgba(0,0,0,.25)}
+.gold{color:var(--gold3)}
+.math{font-weight:700;font-size:4.4cqw;line-height:1.4;white-space:nowrap}
+.quote{font-family:var(--serif);font-style:italic;font-weight:700;font-size:7cqw;line-height:1.1}
+.quote small{display:block;font-family:var(--sans);font-style:normal;font-weight:600;font-size:3.3cqw;opacity:.75;margin-top:1.4cqw;letter-spacing:0}
+.btns{display:flex;flex-direction:column;gap:2.4cqw;margin-top:5cqw}
+.btn{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-weight:800;font-size:4.4cqw;padding:3.5cqw 5cqw;border-radius:99px;background:var(--teal);color:var(--navy)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 .5cqw rgba(255,255,255,.6)}
+.btn:hover{transform:translateY(-.4cqw)}
+.replay{font-size:3.4cqw;font-weight:700;opacity:.85;text-decoration:underline;margin-top:3cqw;align-self:flex-start}
+
+@media (max-height:720px){
+  .intro{margin-top:84px}
+  .intro h1{font-size:clamp(34px,6vw,64px);margin:10px 0}
+  .intro p{font-size:14px}
+  .giftwrap{margin-top:14px;width:240px;height:220px}
+  .gift{--gs:13px}
+  .hint{margin-top:16px;margin-bottom:96px}
+  .hint button{padding:12px 22px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gift,.hint button,.bulb,.spinme,.float,.rays svg,.bokeh i,.dropin{animation:none!important}
+}
+
+/* ───────── GIF stage (?gif, ?gif&sq): every motion on one 6.4 s loop ───────── */
+#gifStage{display:none}
+body.gifmode{background:#000}
+body.gifmode > *:not(#gifStage){display:none!important}
+body.gifmode #gifStage{display:block;position:fixed;left:0;top:0;width:600px;height:400px;overflow:hidden;
+  background:radial-gradient(120% 110% at 75% 100%,#281F57 0%,#0B0F2A 54%,#030512 100%);font-family:var(--sans);color:var(--snow)}
+body.gifmode.sq #gifStage{height:600px;background:radial-gradient(110% 90% at 50% 100%,#281F57 0%,#0B0F2A 54%,#030512 100%)}
+#gifStage *{animation-duration:6.4s;animation-iteration-count:infinite;animation-timing-function:linear}
+.gs-flake{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation-name:gstwk!important;animation-duration:var(--du)!important;animation-timing-function:ease-in-out!important}
+@keyframes gstwk{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o)*.25)}}
+.gs-met{position:absolute;width:90px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);transform-origin:100% 50%;opacity:0;animation-name:gsmet!important}
+.gs-met.m1{animation-name:gsm1!important}.gs-met.m2{animation-name:gsm2!important}.gs-met.m3{animation-name:gsm3!important}
+@keyframes gsm1{0%,6%{opacity:0;transform:rotate(28deg) translateX(0)}8%{opacity:1}16%,100%{opacity:0;transform:rotate(28deg) translateX(150px)}}
+@keyframes gsm2{0%,50%{opacity:0;transform:rotate(32deg) translateX(0)}52%{opacity:.9}60%,100%{opacity:0;transform:rotate(32deg) translateX(140px)}}
+@keyframes gsm3{0%,76%{opacity:0;transform:rotate(24deg) translateX(0)}78%{opacity:.8}85%,100%{opacity:0;transform:rotate(24deg) translateX(120px)}}
+.gs-garland{position:absolute;inset:0 0 auto 0;height:70px;z-index:1}
+.gs-garland svg{position:absolute;left:0;top:0}
+.gs-bulb{position:absolute;width:8px;height:11px;border-radius:50% 50% 45% 45%;transform:translate(-50%,-1px);background:var(--c);box-shadow:0 0 9px 2px var(--c);
+  animation-name:gstw!important;animation-duration:1.6s!important;animation-delay:var(--dl)!important;animation-timing-function:ease-in-out!important}
+@keyframes gstw{0%,100%{opacity:1}50%{opacity:.4}}
+.gs-drift{position:absolute;left:0;right:0;bottom:0;height:54px;z-index:1}
+.gs-drift svg{width:100%;height:100%;display:block}
+.gs-copy{position:absolute;left:38px;top:96px;width:300px;z-index:2}
+.gs-copy .k{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:7px}
+.gs-copy .k{flex-direction:column;align-items:flex-start;gap:9px}
+.gs-copy .k .wm2{font-size:16px;color:var(--snow)}
+body.sq .gs-copy .k{align-items:center}
+.gs-copy h2{font-weight:800;font-size:48px;line-height:.95;letter-spacing:-.035em;margin:12px 0 12px}
+.gs-copy h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--gold3);font-size:1.12em}
+.gs-copy p{font-size:14.5px;line-height:1.4;opacity:.9}
+.gs-pill{display:inline-block;margin-top:18px;background:var(--snow);color:var(--pink3);font-weight:800;font-size:14.5px;padding:11px 20px;border-radius:99px;box-shadow:0 8px 22px rgba(90,224,252,.35);
+  animation-name:gspulse!important;animation-duration:1.6s!important;animation-timing-function:ease-in-out!important}
+@keyframes gspulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.gs-from{position:absolute;left:38px;bottom:15px;font-size:11px;font-weight:800;color:rgba(255,255,255,.8);letter-spacing:.02em;z-index:2}
+.gs-gw{position:absolute;left:384px;bottom:42px;width:160px;height:140px;z-index:2}
+body.sq .gs-copy{left:0;right:0;top:70px;width:auto;text-align:center}
+body.sq .gs-copy .k{justify-content:center}
+body.sq .gs-copy h2{font-size:52px;margin:12px 0 10px}
+body.sq .gs-copy p{max-width:380px;margin:0 auto}
+body.sq .gs-pill{margin-top:14px}
+body.sq .gs-gw{left:220px;bottom:38px}
+body.sq .gs-from{left:0;right:0;text-align:center;bottom:14px}
+.gs-gw .gift{--gs:10px;animation:gswig 6.4s linear infinite}
+@keyframes gswig{0%,8.59%{transform:rotate(0)}10.16%{transform:rotate(-4deg)}11.72%{transform:rotate(4deg)}13.28%{transform:rotate(-3deg)}14.84%{transform:rotate(2deg)}16.41%,21.09%{transform:rotate(0)}22.66%{transform:rotate(-3deg)}24.22%{transform:rotate(3deg)}25.78%,100%{transform:rotate(0)}}
+.gs-gw .g-lid{animation-name:gslid!important;transition:none}
+@keyframes gslid{
+  0%,29.69%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+  38.28%{transform:translate(-50px,-120px) rotate(-30deg);opacity:1}
+  42.19%,89.06%{transform:translate(-56px,-140px) rotate(-34deg);opacity:0}
+  89.84%{transform:translate(0,-90px);opacity:0;animation-timing-function:cubic-bezier(.5,0,.75,0)}
+  90.63%{opacity:1}
+  94.53%{transform:translate(0,0)}
+  96.09%{transform:translate(0,-6px)}
+  97.66%,100%{transform:none;opacity:1}}
+.gs-gw .g-tag{font-size:.6em}
+.gs-rays{position:absolute;left:80px;top:40px;width:420px;height:420px;margin:-210px 0 0 -210px;animation-name:gsrays!important}
+@keyframes gsrays{0%,29.69%{opacity:0;transform:scale(.1) rotate(0)}36.72%{opacity:.85;transform:scale(1) rotate(6deg)}89.06%{opacity:.85;transform:scale(1) rotate(40deg)}93.75%,100%{opacity:0;transform:scale(.2) rotate(46deg)}}
+.gs-card{position:absolute;left:50%;bottom:40px;width:78px;height:100px;margin-left:-39px;border-radius:9px;padding:9px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 10px 22px rgba(0,0,0,.4);opacity:0}
+.gs-card b{font-weight:900;font-size:30px;line-height:.9;letter-spacing:-.04em;white-space:nowrap}
+.gs-card span{font-size:9px;font-weight:800;line-height:1.15;margin-top:4px}
+.gs-c1{background:var(--navy);color:var(--snow);animation-name:gsc1!important} .gs-c1 b{color:var(--gold);font-size:24px}
+.gs-c2{background:var(--rose);color:var(--navy);animation-name:gsc2!important}
+.gs-c3{background:var(--snow);color:var(--ink);animation-name:gsc3!important;width:88px;margin-left:-44px} .gs-c3 b{color:var(--pink);font-size:16px}
+@keyframes gsc1{0%,31.25%{opacity:0;transform:translateY(10px) scale(.3)}32%{opacity:1;animation-timing-function:cubic-bezier(.2,1.5,.4,1)}40.63%,85.94%{opacity:1;transform:translate(-80px,-112px) rotate(-12deg)}91.41%,100%{opacity:0;transform:translateY(10px) scale(.3)}}
+@keyframes gsc2{0%,33.59%{opacity:0;transform:translateY(10px) scale(.3)}34.4%{opacity:1;animation-timing-function:cubic-bezier(.2,1.5,.4,1)}42.97%,85.94%{opacity:1;transform:translate(0,-142px) rotate(2deg)}91.41%,100%{opacity:0;transform:translateY(10px) scale(.3)}}
+@keyframes gsc3{0%,35.94%{opacity:0;transform:translateY(10px) scale(.3)}36.7%{opacity:1;animation-timing-function:cubic-bezier(.2,1.5,.4,1)}45.31%,85.94%{opacity:1;transform:translate(72px,-104px) rotate(12deg)}91.41%,100%{opacity:0;transform:translateY(10px) scale(.3)}}
+.gs-conf{position:absolute;left:80px;top:46px;width:var(--w);height:var(--h);background:var(--c);border-radius:1px;opacity:0;animation-name:gsconf!important}
+@keyframes gsconf{0%,30.47%{opacity:0;transform:translate(0,0) rotate(0)}31.2%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}
+  42.19%{transform:translate(var(--x),var(--y)) rotate(calc(var(--r)*.4));animation-timing-function:cubic-bezier(.5,0,.8,.6)}
+  84.38%{opacity:1}87.5%,100%{opacity:0;transform:translate(calc(var(--x)*1.35),calc(var(--y) + 290px)) rotate(var(--r))}}
+</style>
+</head>
+<body>
+
+<!-- ───────── the gift ───────── -->
+<main class="scene" id="scene">
+  <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="garland" id="garland" aria-hidden="true"></div>
+  <div class="intro">
+    <div class="kick"><span class="wm2"><img src="assets/brand/appstore-icon.jpg" alt="">Sky Map</span><span data-k="kick"></span></div>
+    <h1 data-k="h1"></h1>
+    <p data-k="introP"></p>
+  </div>
+  <div class="giftwrap">
+    <div class="rays" aria-hidden="true"><svg viewBox="-100 -100 200 200" id="raysSvg"></svg></div>
+    <div class="mini m1" aria-hidden="true"><b data-k="mini1n"></b><span data-k="mini1"></span></div>
+    <div class="mini m2" aria-hidden="true"><b data-k="mini2n"></b><span data-k="mini2"></span></div>
+    <div class="mini m3" aria-hidden="true"><b data-k="mini3n"></b><span data-k="mini3"></span></div>
+    <div class="dropin">
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open the gift">
+      <div class="g-shadow"></div>
+      <div class="g-box"><i class="rib-h"></i><i class="rib-v"></i></div>
+      <div class="g-lid"><i class="rib-v"></i>
+        <svg class="cap" viewBox="0 0 160 19" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 6 2, 18 0, 30 3 C 42 -1, 58 1, 70 4 C 84 0, 100 0, 112 3 C 126 0, 146 1, 158 7 C 161 11, 157 13, 152 12 C 150 17, 144 18, 142 13 C 128 14, 118 12, 104 14 C 100 19, 92 19, 90 14 C 70 15, 52 12, 36 14 C 33 18, 26 18, 25 13 C 16 14, 6 14, 2 9 Z" fill="#F7DE99"/><path d="M8 6 C 30 2, 60 3, 90 4 C 120 3, 140 3, 154 6" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8"/></svg>
+        <svg class="bow" viewBox="0 0 120 72" aria-hidden="true">
+          <defs><linearGradient id="bg1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F7DE99"/><stop offset="1" stop-color="#A8823A"/></linearGradient></defs>
+          <path d="M57 54 L40 72 L49 72 L60 58 Z M63 54 L80 72 L71 72 L60 58 Z" fill="#A8823A"/>
+          <path d="M60 50 C34 6 2 14 10 42 C16 62 44 60 60 50 Z" fill="url(#bg1)"/>
+          <path d="M60 50 C86 6 118 14 110 42 C104 62 76 60 60 50 Z" fill="url(#bg1)"/>
+          <path d="M60 50 C42 26 24 24 22 38" stroke="#A8823A" stroke-width="2.5" fill="none" opacity=".6"/>
+          <path d="M60 50 C78 26 96 24 98 38" stroke="#A8823A" stroke-width="2.5" fill="none" opacity=".6"/>
+          <path d="M22 22 C 26 16, 34 14, 40 18" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M80 18 C 88 13, 96 15, 99 20" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <ellipse cx="60" cy="51" rx="10" ry="9" fill="#E2B85A" stroke="#A8823A" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="g-tag"><b data-k="tagTo"></b><span data-k="tagFrom"></span></div>
+    </div>
+    </div>
+  </div>
+  <div class="hint">
+    <button id="openBtn" data-k="openBtn"></button>
+    <small data-k="openSmall"></small>
+  </div>
+  <div class="drift" aria-hidden="true"><svg viewBox="0 0 1000 92" preserveAspectRatio="none">
+    <path d="M0 40 C 90 18, 170 46, 260 30 S 430 12, 520 34 S 700 50, 790 26 S 940 20, 1000 32 L1000 92 L0 92 Z" fill="#10152F"/>
+    <path d="M0 52 C 120 30, 230 60, 350 44 S 560 30, 680 50 S 880 38, 1000 46 L1000 92 L0 92 Z" fill="#0B0F2A"/>
+  </svg></div>
+  <div class="bar">
+    <span class="brand" data-k="brand"></span>
+    <span class="right">
+      <span class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="tr">TR</button></span>
+      <a class="skip" href="./" data-k="skip"></a>
+    </span>
+  </div>
+</main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- ───────── the story ───────── -->
+<div class="storywrap" id="wrap" aria-hidden="true">
+  <button class="side prev" id="sPrev" aria-label="Previous card">‹</button>
+  <div class="story" id="story" role="region" aria-label="Sky Map Wrapped 2026">
+    <div class="bars" id="bars"></div>
+    <div class="shead">
+      <img class="pmark" src="assets/brand/appstore-icon.jpg" alt=""><span class="wm">Sky Map</span><span class="ttl">Wrapped 2026</span><span class="sp"></span>
+      <span class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="tr">TR</button></span>
+      <button id="pauseBtn" aria-label="Pause">❚❚</button>
+      <button id="closeBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="taps" id="taps"></div>
+
+    <!-- 1 · intro -->
+    <section class="card bg-pink c1" data-ms="6500">
+      <div class="lbl rv">Sky Map Wrapped · 2026</div>
+      <div class="h mt2 rv" style="--d:120" data-k="c1h"></div>
+      <div class="tagline mt2 rv" style="--d:260" data-k="c1t"></div>
+      <div class="p mt2 rv" style="--d:420;opacity:.92" data-k="c1p"></div>
+      <div class="fan rv" style="--d:520">
+        <img src="assets/brand/appstore-shot-1.jpg" alt="">
+        <img src="assets/brand/appstore-shot-4.jpg" alt="">
+        <img src="assets/brand/appstore-shot-5.jpg" alt="">
+      </div>
+    </section>
+
+    <!-- 2 · what members love -->
+    <section class="card bg-navy" data-ms="8000">
+      <div class="lbl rv" style="color:var(--gold)" data-k="c2l"></div>
+      <div class="giant mt2 pop" style="font-size:44cqw;--d:150;padding-bottom:6cqw"><span data-count="4.43" data-dec="1">4.4</span><span style="color:var(--gold);font-size:.55em;vertical-align:.5em;letter-spacing:0">★</span></div>
+      <div class="p mt2 rv" style="--d:300" data-k="c2p"></div>
+      <div class="quote mt3 rv" style="--d:450" data-k="c2q1"></div>
+      <div class="quote mt2 rv" style="--d:560" data-k="c2q2"></div>
+      <div class="p auto rv" style="--d:760;font-weight:700" data-k="c2e"></div>
+    </section>
+
+    <!-- 3 · what the year said -->
+    <section class="card bg-night" data-ms="9500">
+      <div class="lbl rv" style="color:var(--gold)" data-k="c3l"></div>
+      <div class="h mt1 rv" style="--d:100" data-k="c3h"></div>
+      <ol class="rows">
+        <li class="rv" style="--d:250"><span class="n"><span data-count="119">119</span>K</span><span data-k="c3a"></span></li>
+        <li class="rv" style="--d:400"><span class="n" data-count="88">88</span><span data-k="c3b"></span></li>
+        <li class="rv" style="--d:550"><span class="n"><span data-count="15">15</span>K</span><span data-k="c3c"></span></li>
+      </ol>
+      <div class="more rv" style="--d:680" data-k="c3m"></div>
+      <div class="src auto rv" style="--d:800" data-k="c3s"></div>
+    </section>
+
+    <!-- 4 · first launch -->
+    <section class="card bg-paper" data-ms="7500" data-light>
+      <i class="band" style="left:-36cqw;bottom:4cqw;transform:rotate(38deg);width:64cqw"></i>
+      <div class="lbl rv" style="color:var(--pink)" data-k="c4l"></div>
+      <div class="giant pop" style="font-family:var(--serif);font-style:italic;font-weight:700;font-size:62cqw;line-height:.8;color:var(--pink);--d:150;margin-top:2cqw">1</div>
+      <div class="h rv" style="--d:300;font-size:8.2cqw;max-width:54cqw" data-k="c4h"></div>
+      <div class="p mt2 rv" style="--d:450;max-width:52cqw" data-k="c4p"></div>
+      <img class="phone float rv" style="--d:300;width:37cqw;bottom:-10cqw" src="assets/wrapped/sm-today.jpg" alt="">
+    </section>
+
+    <!-- 5 · prices -->
+    <section class="card bg-pink" data-ms="8500">
+      <div class="lbl rv" data-k="c5l"></div>
+      <div class="math mt2 rv" style="--d:100" data-k="c5m"></div>
+      <div class="giant mt2 pop" style="font-size:25cqw;--d:250"><span style="font-size:.5em;letter-spacing:-.02em;vertical-align:.55em">$</span><span data-count="19.89" data-dec="2" data-sep=".">19.89</span></div>
+      <div class="h rv" style="--d:350;font-size:7.2cqw;max-width:52cqw;margin-top:3cqw" data-k="c5h"></div>
+      <div class="p mt2 rv" style="--d:450;max-width:44cqw" data-k="c5p"></div>
+      <div class="mt2 rv" style="--d:550"><span class="chip" style="background:#fff;color:var(--pink3)" data-k="c5chip"></span></div>
+      <div class="src auto rv" style="--d:650;max-width:46cqw;opacity:.85" data-k="c5s"></div>
+      <img class="phone float rv" style="--d:300;width:36cqw;bottom:-6cqw" src="assets/hero/paywall-b.png" alt="">
+    </section>
+
+    <!-- 6 · five ideas -->
+    <section class="card bg-paper" data-ms="9500" data-light>
+      <i class="band" style="right:-40cqw;bottom:2cqw;transform:rotate(-38deg);width:60cqw"></i>
+      <div class="lbl rv" style="color:var(--pink)" data-k="c6l"></div>
+      <div class="h mt1 rv" style="--d:100" data-k="c6h"></div>
+      <ol class="ideas">
+        <li class="rv" style="--d:250"><span class="n">01</span><b data-k="i1"></b><i data-k="i1r"></i></li>
+        <li class="rv" style="--d:350"><span class="n">02</span><b data-k="i2"></b><i data-k="i2r"></i></li>
+        <li class="rv" style="--d:450"><span class="n">03</span><b data-k="i3"></b><i data-k="i3r"></i></li>
+        <li class="rv" style="--d:550"><span class="n">04</span><b data-k="i4"></b><i data-k="i4r"></i></li>
+        <li class="rv" style="--d:650"><span class="n">05</span><b data-k="i5"></b><i data-k="i5r"></i></li>
+      </ol>
+      <div class="src auto rv" style="--d:800" data-k="c6s"></div>
+    </section>
+
+    <!-- 7 · biggest idea -->
+    <section class="card bg-night" data-ms="8000">
+      <div class="lbl rv" style="color:var(--gold)" data-k="c7l"></div>
+      <div class="h mt1 rv" style="--d:100;font-size:9.4cqw" data-k="c7h"></div>
+      <div class="giant mt2 pop gold" style="font-size:17.5cqw;--d:250;letter-spacing:-.05em" data-k="r1020"></div>
+      <div class="p rv" style="--d:300;font-weight:800" data-k="moreBuys"></div>
+      <div class="p mt2 rv" style="--d:450;max-width:50cqw" data-k="c7p"></div>
+      <img class="phone float rv" style="--d:300" src="assets/wrapped/sm-ask-a.jpg" alt="">
+    </section>
+
+    <!-- 8 · one more idea: a question -->
+    <section class="card bg-purple" data-ms="8500">
+      <div class="lbl rv" style="color:var(--gold3)" data-k="c8l"></div>
+      <div class="h mt1 rv" style="--d:100;font-size:9.4cqw" data-k="c8h"></div>
+      <div class="p mt2 rv" style="--d:250" data-k="c8p"></div>
+      <div class="quote mt2 rv" style="--d:400;font-size:6.4cqw;max-width:56cqw" data-k="c8q"></div>
+      <div class="src auto rv" style="--d:600;max-width:54cqw;opacity:.85" data-k="c8s"></div>
+      <img class="team float rv" style="--d:300" src="assets/crop/andromeda.jpg" alt="">
+    </section>
+
+    <!-- 9 · bonus -->
+    <section class="card bg-gold" data-ms="8500" data-light>
+      <svg class="deco" viewBox="-50 -50 100 100" style="width:160cqw;height:160cqw;left:-30cqw;top:40cqw;opacity:.18"><g class="spinme burst" fill="#fff"></g></svg>
+      <div class="lbl rv" style="color:var(--navy)" data-k="c9l"></div>
+      <div class="h mt1 rv" style="--d:100;font-size:9.6cqw" data-k="c9h"></div>
+      <div class="giant mt3 pop" style="font-size:30cqw;color:var(--pink3);--d:250;letter-spacing:-.05em">23–24</div>
+      <div class="p rv" style="--d:350;font-weight:800" data-k="c9n"></div>
+      <div class="quote mt2 rv" style="--d:420;font-size:6.2cqw;max-width:56cqw" data-k="c9q"></div>
+      <img class="team float rv" style="--d:300;width:30cqw;bottom:6cqw" src="assets/crop/ev-supermoon.jpg" alt="">
+      <div class="p mt2 rv" style="--d:500;max-width:58cqw" data-k="c9p"></div>
+      <div class="src auto rv" style="--d:650;opacity:.85;max-width:58cqw" data-k="c9s"></div>
+    </section>
+
+    <!-- 10 · outcome -->
+    <section class="card bg-navy" data-ms="8000">
+      <svg class="deco" viewBox="-50 -50 100 100" style="width:160cqw;height:160cqw;left:-30cqw;top:30cqw;opacity:.1"><g class="spinme burst" fill="#E2B85A"></g></svg>
+      <div class="lbl rv" style="color:var(--gold)" data-k="c10l"></div>
+      <div class="h mt1 rv" style="--d:100" data-k="c10h"></div>
+      <div class="giant mt3 pop" style="font-size:19.5cqw;color:var(--gold);--d:250;letter-spacing:-.05em" data-k="r1020"></div>
+      <div class="p rv" style="--d:300;font-weight:800" data-k="moreBuys"></div>
+      <div class="giant mt2 pop" style="font-size:19.5cqw;color:var(--pink2);--d:400;letter-spacing:-.05em" data-k="r1015"></div>
+      <div class="p rv" style="--d:450;font-weight:800" data-k="arpuLong"></div>
+      <div class="src auto rv" style="--d:600;opacity:.8" data-k="c10s"></div>
+    </section>
+
+    <!-- 11 · end -->
+    <section class="card bg-pink" data-ms="12000" data-end>
+      <div class="lbl rv mt2" data-k="c11l"></div>
+      <div class="h mt1 rv" style="--d:100;font-size:12cqw" data-k="c11h"></div>
+      <div class="p mt2 rv" style="--d:250" data-k="c11p"></div>
+      <div class="btns rv" style="--d:400">
+        <a class="btn" href="./?view=proto" data-href="proto"><span data-k="b1"></span><span>→</span></a>
+        <a class="btn ghost" href="./"><span data-k="b2"></span><span>→</span></a>
+        <a class="btn ghost" href="https://adapty.io/schedule-demo" target="_blank" rel="noopener"><span data-k="b3"></span><span>↗</span></a>
+      </div>
+      <button class="replay rv" style="--d:500" id="replay" data-k="replay"></button>
+      <div class="src auto rv" style="--d:600;opacity:.85" data-k="c11s"></div>
+    </section>
+    <canvas id="ssnow" aria-hidden="true"></canvas>
+  </div>
+  <button class="side next" id="sNext" aria-label="Next card">›</button>
+</div>
+
+<!-- ───────── GIF stage (only with ?gif) ───────── -->
+<div id="gifStage" aria-hidden="true">
+  <div id="gsSnow"></div>
+  <div class="gs-garland" id="gsGarland"></div>
+  <div class="gs-copy">
+    <div class="k"><span class="wm2"><img src="assets/brand/appstore-icon.jpg" alt="">Sky Map</span><span data-k="kick"></span></div>
+    <h2 data-k="h1"></h2>
+    <p data-k="gifP"></p>
+    <div class="gs-pill" data-k="gifPill"></div>
+  </div>
+  <div class="gs-gw" id="gsGw">
+    <div class="gs-rays"><svg viewBox="-100 -100 200 200" width="420" height="420" id="gsRaysSvg"></svg></div>
+    <div class="gs-card gs-c1"><b data-k="mini1n"></b><span data-k="mini1"></span></div>
+    <div class="gs-card gs-c2"><b data-k="mini2n"></b><span data-k="mini2"></span></div>
+    <div class="gs-card gs-c3"><b data-k="mini3n"></b><span data-k="mini3"></span></div>
+    <div id="gsGiftSlot"></div>
+  </div>
+  <div class="gs-drift"><svg viewBox="0 0 600 54" preserveAspectRatio="none">
+    <path d="M0 24 C 60 10, 110 28, 170 18 S 280 6, 340 20 S 460 30, 520 16 S 580 14, 600 20 L600 54 L0 54 Z" fill="#10152F"/>
+    <path d="M0 30 C 80 16, 150 36, 230 26 S 370 18, 450 30 S 560 22, 600 28 L600 54 L0 54 Z" fill="#0B0F2A"/>
+  </svg></div>
+  <div class="gs-from" data-k="brand"></div>
+</div>
+
+<script>
+(() => {
+const Q = new URLSearchParams(location.search);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS = ['#5AE0FC','#8A70FF','#FFFFFF','#E2B85A','#B5F1FE','#F7DE99'];
+const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+
+/* ───── words, English first, Turkish on the switch (our translation). Every number is traced in the c11s sources line. ───── */
+const T = {
+en: {
+  brand:"Adapty · New-year growth audit",
+  skip:"Skip to the audit",
+  kick:"To Sky Map · from Adapty",
+  tagTo:"To: Sky Map",
+  tagFrom:"From: Adapty",
+  h1:"Your 2026, <em>wrapped.</em>",
+  introP:"Your sky, your prices and five ideas for 2027 inside. Open the box: it takes a minute.",
+  openBtn:"Open your gift",
+  openSmall:"Tap the box · 11 cards · about a minute",
+  mini1n:"4.4★",
+  mini1:"on the US App Store",
+  mini2n:"5",
+  mini2:"ideas for 2027",
+  mini3n:"+10–20%",
+  mini3:"purchases",
+  gifP:"Your sky, your prices and five ideas for 2027.",
+  gifPill:"Open your gift →",
+  c1h:"We spent December with your app.",
+  c1t:"Here’s what we found, and five ideas for 2027.",
+  c1p:"We read your App Store listing, your prices in the US and Turkey, and the searches your Apple Ads show on.",
+  c2l:"Your first ratings",
+  c2p:"<b>7 ratings</b> on the US App Store, and 5.0★ from 3 in Turkey.",
+  c2q1:"“See exactly what you’re looking at — the moment you look up.”<small>Your App Store listing</small>",
+  c2q2:"“Point at the sky. Name every star.”<small>Your first screenshot</small>",
+  c2e:"A strong start. In 2027 the first launch is where the next reviews begin.",
+  c3l:"Counted from your listing",
+  c3h:"What every stargazer <em>gets to see.</em>",
+  c3a:"stars, each one named the moment they point at it",
+  c3b:"illustrated constellations, Orion the Hunter among them",
+  c3c:"satellites, with the ISS, Tiangong and Hubble live",
+  c3m:"<b>Also inside:</b> 30 deep-sky photos, Time Travel from 1900 to 2100, an observing journal. <b>Offline</b>, wherever the sky is dark.",
+  c3s:"Your US App Store listing, 14 December 2026. This year’s one written US review wasn’t about the app, so we left it out.",
+  c4l:"The first launch",
+  c4h:"App Store page and first launch for every search.",
+  c4p:"Whether they typed “star map”, a telescope app or a planet app, they land on “Stargazing AR Finder & Tracker” and open the same first launch.",
+  c5l:"Your prices · US App Store",
+  c5m:"Monthly: $4.99 × 12 = $59.88<br>Annual: $39.99",
+  c5h:"saved every year on the annual plan.",
+  c5p:"That’s $3.33 a month, 33% less, with 3 days free.",
+  c5chip:"Idea 05 · +5–10% ARPU",
+  c5s:"In Turkey: ₺1.499,99 a year against ₺249,99 × 12 = ₺2.999,88, 50% less.",
+  c6l:"Inside the box",
+  c6h:"Five ideas <em>for 2027.</em>",
+  i1:"Ask what they came to find, and say it back",
+  i2:"A first sighting before any price",
+  i3:"Tonight’s sky as the reason to start now",
+  i4:"Show the 3 free days as a timeline",
+  i5:"Make the annual saving plain",
+  i1r:"+10–20% CR",
+  i2r:"+5–15% CR",
+  i3r:"+5–10% CR",
+  i4r:"+8–15% CR",
+  i5r:"+5–10% ARPU",
+  c6s:"CR = purchases per install. ARPU = revenue per paying user. Ranges are Adapty’s for a change of this size.",
+  c7l:"The biggest gift",
+  c7h:"Ask what they came to find, <em>and say it back.</em>",
+  r1020:"+10–20%",
+  r1015:"+5–10%",
+  moreBuys:"purchases",
+  c7p:"Star map, a telescope, the planets: three searches, one question, and the sky opens on their answer.",
+  c8l:"One more idea: a question",
+  c8h:"Ask: <em>what are you looking with tonight?</em>",
+  c8p:"Eyes, binoculars or a telescope. Your object finder already walks them to a target; the answer picks the first one worth seeing.",
+  c8q:"“Know tonight’s sky before you go out”<small>Your App Store screenshot</small>",
+  c8s:"A question for the first launch, no range: a test shows what it’s worth.",
+  c9l:"A bonus gift",
+  c9h:"Every night has <em>a reason to look up.</em>",
+  c9n:"December: the last Supermoon of 2026.",
+  c9q:"“Closest full Moon of the year”<small>Your App Store event</small>",
+  c9p:"Your events already count down to it. In 2027, open the first launch on the next one: whoever installs that week came for it.",
+  c9s:"Your US App Store page, 14 December 2026: “Geminid Meteor Shower, Peak Dec 13–14” and “Last Supermoon of 2026, Dec 23–24”.",
+  c10l:"Run together",
+  c10h:"What 2027 <em>could</em> look like.",
+  arpuLong:"revenue per paying user",
+  c10s:"The ideas overlap, so they don’t add up. Each change runs as an A/B test against today’s first launch.",
+  c11l:"That’s a wrap",
+  c11h:"Happy new year, <em>Sky Map.</em>",
+  c11p:"From all of us at Adapty: clear skies in 2027. The full audit is one tap away: the prototype in your design, at your prices.",
+  b1:"Open the prototype",
+  b2:"Read the full audit",
+  b3:"Book a demo",
+  replay:"Replay from the start",
+  c11s:"Sources: App Store in the US (4.43★, 7 ratings; Sky Map Plus Annual $39.99, Monthly $4.99; 3-day trial on the annual plan) and Turkey (5.0★, 3 ratings; ₺1.499,99 and ₺249,99); your App Store listing, screenshots and events; US Apple Ads search terms, 14 Nov–14 Dec 2026; reviews 1 Dec 2025 – 1 Dec 2026 (US, Turkey, UK: one, not about the app). Ideas and ranges: our audit."
+},
+tr: {
+  brand:"Adapty · Yeni yıl büyüme denetimi",
+  skip:"Denetime geç",
+  kick:"Sky Map’e · Adapty’den",
+  tagTo:"Kime: Sky Map",
+  tagFrom:"Kimden: Adapty",
+  h1:"2026’nız, <em>paketlendi.</em>",
+  introP:"İçinde gökyüzünüz, fiyatlarınız ve 2027 için beş fikir var. Kutuyu açın: bir dakika sürer.",
+  openBtn:"Hediyeni aç",
+  openSmall:"Kutuya dokun · 11 kart · yaklaşık bir dakika",
+  mini1n:"4,4★",
+  mini1:"ABD App Store’da",
+  mini2n:"5",
+  mini2:"2027 için fikir",
+  mini3n:"+%10–20",
+  mini3:"satın alma",
+  gifP:"Gökyüzünüz, fiyatlarınız ve 2027 için beş fikir.",
+  gifPill:"Hediyeni aç →",
+  c1h:"Aralık ayını uygulamanızla geçirdik.",
+  c1t:"Bulduklarımız ve 2027 için beş fikir.",
+  c1p:"App Store sayfanızı, ABD ve Türkiye fiyatlarınızı ve Apple Ads reklamlarınızın çıktığı aramaları okuduk.",
+  c2l:"İlk puanlarınız",
+  c2p:"ABD App Store’da <b>7 puan</b>, Türkiye’de 3 puanla 5,0★.",
+  c2q1:"“Ne gördüğünüzü, başınızı kaldırdığınız an bilin.”<small>App Store sayfanız (çevirimiz)</small>",
+  c2q2:"“Telefonunu göğe tut. Her yıldızın adını öğren.”<small>İlk ekran görüntünüz (çevirimiz)</small>",
+  c2e:"Güçlü bir başlangıç. 2027’de sonraki yorumlar ilk açılışta başlar.",
+  c3l:"Sayfanızdan saydık",
+  c3h:"Her gözlemcinin <em>görebildikleri.</em>",
+  c3a:"yıldız, her biri işaret edildiği an adıyla",
+  c3b:"resimli takımyıldız, aralarında Avcı Orion",
+  c3c:"uydu; ISS, Tiangong ve Hubble canlı",
+  c3m:"<b>İçinde ayrıca:</b> 30 derin gökyüzü fotoğrafı, 1900’den 2100’e Zaman Yolculuğu, bir gözlem günlüğü. Gökyüzü nerede karanlıksa <b>çevrimdışı</b>.",
+  c3s:"ABD App Store sayfanız, 14 Aralık 2026. Bu yılki tek yazılı ABD yorumu uygulamayla ilgili değildi; onu saymadık.",
+  c4l:"İlk açılış",
+  c4h:"App Store sayfası ve ilk açılış, her arama için.",
+  c4p:"“star map”, bir teleskop uygulaması ya da bir gezegen uygulaması arasınlar, hepsi “Stargazing AR Finder & Tracker” sayfasına gelir ve aynı ilk açılışı görür.",
+  c5l:"Fiyatlarınız · ABD App Store",
+  c5m:"Aylık: $4.99 × 12 = $59.88<br>Yıllık: $39.99",
+  c5h:"yıllık planla her yıl tasarruf.",
+  c5p:"Ayda $3.33, %33 daha az, 3 gün ücretsiz.",
+  c5chip:"Fikir 05 · ARPU +%5–10",
+  c5s:"Türkiye’de: yıllık ₺1.499,99, aylık ₺249,99 × 12 = ₺2.999,88’e karşı, %50 daha az.",
+  c6l:"Kutunun içinde",
+  c6h:"2027 için <em>beş fikir.</em>",
+  i1:"Ne bulmaya geldiklerini sorun ve geri söyleyin",
+  i2:"Fiyattan önce ilk gözlem",
+  i3:"Bu gecenin gökyüzü, şimdi başlamak için neden",
+  i4:"3 ücretsiz günü bir zaman çizelgesi olarak gösterin",
+  i5:"Yıllık tasarrufu açıkça yazın",
+  i1r:"CR +%10–20",
+  i2r:"CR +%5–15",
+  i3r:"CR +%5–10",
+  i4r:"CR +%8–15",
+  i5r:"ARPU +%5–10",
+  c6s:"CR = yükleme başına satın alma. ARPU = ödeme yapan kullanıcı başına gelir. Aralıklar, bu boyutta bir değişiklik için Adapty’nin aralıkları.",
+  c7l:"En büyük hediye",
+  c7h:"Ne bulmaya geldiklerini sorun, <em>ve geri söyleyin.</em>",
+  r1020:"+%10–20",
+  r1015:"+%5–10",
+  moreBuys:"satın alma",
+  c7p:"Yıldız haritası, bir teleskop, gezegenler: üç arama, tek soru, ve gökyüzü cevaplarına açılır.",
+  c8l:"Bir fikir daha: bir soru",
+  c8h:"Sorun: <em>bu gece neyle bakıyorsun?</em>",
+  c8p:"Gözle, dürbünle ya da teleskopla. Nesne bulucunuz onları zaten hedefe götürüyor; cevap, görülmeye değer ilk hedefi seçer.",
+  c8q:"“Dışarı çıkmadan bu gecenin gökyüzünü bil”<small>App Store ekran görüntünüz (çevirimiz)</small>",
+  c8s:"İlk açılış için bir soru, aralık yok: değerini bir test gösterir.",
+  c9l:"Bonus bir hediye",
+  c9h:"Her gecenin <em>göğe bakmak için bir nedeni var.</em>",
+  c9n:"Aralık: 2026’nın son Süper Ay’ı.",
+  c9q:"“Yılın en yakın dolunayı”<small>App Store etkinliğiniz (çevirimiz)</small>",
+  c9p:"Etkinlikleriniz zaten ona geri sayıyor. 2027’de ilk açılışı bir sonrakiyle açın: o hafta yükleyen, onun için geldi.",
+  c9s:"ABD App Store sayfanız, 14 Aralık 2026: “Geminid Meteor Shower, Peak Dec 13–14” ve “Last Supermoon of 2026, Dec 23–24”.",
+  c10l:"Hepsi birlikte",
+  c10h:"2027 nasıl <em>olabilir.</em>",
+  arpuLong:"ödeme yapan kullanıcı başına gelir",
+  c10s:"Fikirler örtüşür, bu yüzden toplanmaz. Her değişiklik bugünkü ilk açılışa karşı bir A/B testi olarak çalışır.",
+  c11l:"Hepsi bu",
+  c11h:"Mutlu yıllar, <em>Sky Map.</em>",
+  c11p:"Adapty’deki hepimizden: 2027’de açık gökyüzü dileriz. Denetimin tamamı bir dokunuş uzakta: tasarımınızda, fiyatlarınızla prototip.",
+  b1:"Prototipi aç",
+  b2:"Denetimin tamamını oku",
+  b3:"Demo ayarla",
+  replay:"Baştan oynat",
+  c11s:"Kaynaklar: ABD App Store (4,43★, 7 puan; Sky Map Plus Annual $39.99, Monthly $4.99; yıllık planda 3 günlük deneme) ve Türkiye (5,0★, 3 puan; ₺1.499,99 ve ₺249,99); App Store sayfanız, ekran görüntüleriniz ve etkinlikleriniz; ABD Apple Ads arama terimleri, 14 Kasım–14 Aralık 2026; yorumlar 1 Aralık 2025 – 1 Aralık 2026 (ABD, Türkiye, Birleşik Krallık: bir tane, uygulamayla ilgili değil). Fikirler ve aralıklar: denetimimiz. Türkçe metin bizim çevirimiz."
+}};
+let lang = (Q.get('lang') || (Q.has('gif') ? '' : store.get('smw-lang')) || 'en') === 'tr' ? 'tr' : 'en';
+function applyLang(l){
+  lang = l; document.documentElement.lang = l;
+  $$('[data-k]').forEach(el => { const v = T[l][el.dataset.k]; if (v != null) el.innerHTML = v; });
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  $$('[data-href="proto"]').forEach(a => a.href = './?view=proto' + (l === 'tr' ? '&lang=tr' : ''));
+  $$('[data-count]').forEach(el => el.textContent = fmt(+el.dataset.count, +(el.dataset.dec||0), el.dataset.sep));
+}
+const fmt = (v, dec, sep) => dec ? v.toFixed(dec).replace('.', sep || (lang === 'tr' ? ',' : '.')) : Math.round(v).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
+
+
+/* ───── wrapping-paper patterns ───── */
+const uri = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+function flake(cx, cy, r){ let d=''; for(let k=0;k<6;k++){ const a=k*Math.PI/3, x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
+  d+=`M${cx} ${cy}L${x.toFixed(1)} ${y.toFixed(1)}`; const bx=cx+r*.55*Math.cos(a), by=cy+r*.55*Math.sin(a);
+  for(const s of [-1,1]){ const b=a+s*.75; d+=`M${bx.toFixed(1)} ${by.toFixed(1)}L${(bx+r*.34*Math.cos(b)).toFixed(1)} ${(by+r*.34*Math.sin(b)).toFixed(1)}`; } } return d; }
+const star4 = (x, y, r) => `M${x} ${y-r}L${x+r*.28} ${y-r*.28}L${x+r} ${y}L${x+r*.28} ${y+r*.28}L${x} ${y+r}L${x-r*.28} ${y+r*.28}L${x-r} ${y}L${x-r*.28} ${y-r*.28}Z`;
+const R = document.documentElement.style;
+R.setProperty('--pat-snow', uri(`<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><g fill='#fff'><circle cx='12' cy='18' r='1.1'/><circle cx='52' cy='9' r='.7'/><circle cx='70' cy='44' r='1.3'/><circle cx='30' cy='60' r='.8'/><circle cx='62' cy='72' r='.6'/><circle cx='8' cy='48' r='.6'/></g><path d='${star4(40,34,4)}' fill='#fff'/></svg>`));
+R.setProperty('--pat-stars', uri(`<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><path d='${star4(20,22,8)}${star4(60,60,5)}${star4(66,14,2.5)}${star4(14,64,3)}' fill='#E2B85A'/></svg>`));
+R.setProperty('--pat-holly', uri(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='M14 22 L44 34 L58 18 M44 34 L52 62 L84 70 L104 52 M52 62 L36 92' stroke='#281F57' stroke-width='1' fill='none' opacity='.22'/><g fill='#281F57' opacity='.32'><circle cx='14' cy='22' r='2'/><circle cx='44' cy='34' r='2.6'/><circle cx='58' cy='18' r='1.8'/><circle cx='52' cy='62' r='2.2'/><circle cx='84' cy='70' r='2.6'/><circle cx='104' cy='52' r='1.8'/><circle cx='36' cy='92' r='2'/></g></svg>`));
+R.setProperty('--pat-paper', uri(`<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><path d='${star4(15,15,5.5)}${star4(45,45,3.8)}' fill='#fff' opacity='.42'/><circle cx='46' cy='13' r='1.6' fill='#E2B85A' opacity='.9'/><circle cx='13' cy='46' r='1.3' fill='#5AE0FC' opacity='.9'/></svg>`));
+
+/* ───── rays, bursts ───── */
+function rays(svg, n){
+  let s=''; for(let i=0;i<n;i++){ const a=i*2*Math.PI/n, w=Math.PI/n*.55;
+    s+=`<path d="M0 0 L${100*Math.cos(a-w)} ${100*Math.sin(a-w)} L${100*Math.cos(a+w)} ${100*Math.sin(a+w)} Z" fill="#E2B85A" opacity=".3"/>`; }
+  svg.innerHTML = `<defs><radialGradient id="rg${svg.id}"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".95"/><stop offset=".35" stop-color="#E2B85A" stop-opacity=".35"/><stop offset="1" stop-color="#E2B85A" stop-opacity="0"/></radialGradient></defs>`+s+`<circle r="60" fill="url(#rg${svg.id})"/>`;
+}
+rays($('#raysSvg'), 16); rays($('#gsRaysSvg'), 16);
+$$('.burst').forEach(g => { let p=''; const n=22; for(let i=0;i<n*2;i++){ const r=i%2?30:50, a=i*Math.PI/n; p+=`${(r*Math.cos(a)).toFixed(1)},${(r*Math.sin(a)).toFixed(1)} `; } g.innerHTML=`<polygon points="${p}"/>`; });
+
+/* ───── string lights on a thin gold wire (swags), built at real pixel width: no pine, no holly ───── */
+function garland(el, W, opt){
+  const sw = opt.swags, seg = W / sw, top = opt.top, sag = opt.sag; let seed = opt.seed || 7;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const pt = (i, t) => { const x0 = seg*i, x1 = seg*(i+1), cx = x0 + seg/2;
+    return [ (1-t)*(1-t)*x0 + 2*(1-t)*t*cx + t*t*x1, (1-t)*(1-t)*top + 2*(1-t)*t*(top+sag*2) + t*t*top ]; };
+  let wire = '', stars = '';
+  for (let i = 0; i < sw; i++) { const [x0, y0] = pt(i, 0), [x1, y1] = pt(i, 1); wire += `M${x0.toFixed(1)} ${y0.toFixed(1)} Q${(seg*i+seg/2).toFixed(1)} ${(top+sag*2).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    const [sx, sy] = pt(i, .5); stars += `<path d="${star4(+sx.toFixed(1), +(sy + opt.len*1.4).toFixed(1), opt.len*.55)}" fill="#E2B85A"/><path d="M${sx.toFixed(1)} ${sy.toFixed(1)}v${(opt.len*.85).toFixed(1)}" stroke="#A8823A" stroke-width="1"/>`; }
+  el.innerHTML = `<svg width="${W}" height="${opt.h}" viewBox="0 0 ${W} ${opt.h}"><path d="${wire}" stroke="#A8823A" stroke-width="${opt.sw*.7}" fill="none" opacity=".9"/>${stars}</svg>`;
+  const cols = ['#5AE0FC','#E2B85A','#FFFFFF','#F7DE99','#8A70FF']; let k = 0;
+  for (let i = 0; i < sw; i++) for (let j = 1; j <= opt.per; j++) {
+    const t = j / (opt.per + 1), [x, y] = pt(i, t), b = document.createElement('i'); b.className = opt.cls;
+    b.style.cssText = `left:${x.toFixed(1)}px;top:${(y + opt.len*.35).toFixed(1)}px;--c:${cols[k%5]};--dl:${(-(k*.4)%1.6).toFixed(2)}s;--t:${(1.2+(k%3)*.4).toFixed(1)}s;--on:${(.4 + k*.07).toFixed(2)}s`;
+    el.appendChild(b); k++; }
+}
+
+/* ───── GIF mode ───── */
+if (Q.has('gif')) {
+  document.body.classList.add('gifmode'); const SQ = Q.has('sq'); if (SQ) document.body.classList.add('sq');
+  applyLang(lang);
+  $('#gsGiftSlot').appendChild($('#gift').cloneNode(true));
+  const g = $('#gsGiftSlot .gift'); ['id','tabindex','role'].forEach(a => g.removeAttribute(a));
+  g.querySelector('#bg1').id = 'bg2'; g.querySelectorAll('[fill="url(#bg1)"]').forEach(p => p.setAttribute('fill', 'url(#bg2)'));
+  garland($('#gsGarland'), 600, {swags:3, per:5, top:6, sag:20, len:9, sw:2, berry:2.2, h:70, cls:'gs-bulb', seed:5});
+  let seed = 29; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const H = SQ ? 600 : 400; let s = '';
+  for (let i = 0; i < (SQ ? 70 : 52); i++) { const du = [3.2, 6.4, 1.6][i % 3];
+    s += `<i class="gs-flake" style="left:${(rnd()*600).toFixed(0)}px;top:${(rnd()*(H-60)).toFixed(0)}px;--s:${(1+rnd()*2.4).toFixed(1)}px;--o:${(.35+rnd()*.6).toFixed(2)};--du:${du}s;animation-delay:${(-rnd()*du).toFixed(2)}s"></i>`; }
+  s += `<i class="gs-met m1" style="left:${SQ?60:300}px;top:30px"></i><i class="gs-met m2" style="left:${SQ?380:470}px;top:${SQ?90:70}px"></i><i class="gs-met m3" style="left:${SQ?180:160}px;top:${SQ?20:40}px"></i>`;
+  $('#gsSnow').innerHTML = s;
+  let c = ''; for (let i = 0; i < 36; i++) { const a = -Math.PI*(.12+rnd()*.76), v = 90+rnd()*120;
+    c += `<i class="gs-conf" style="--x:${(Math.cos(a)*v).toFixed(0)}px;--y:${(Math.sin(a)*v).toFixed(0)}px;--r:${(rnd()*900-450).toFixed(0)}deg;--w:${(4+rnd()*4).toFixed(1)}px;--h:${(6+rnd()*6).toFixed(1)}px;--c:${COLORS[i%COLORS.length]}"></i>`; }
+  $('#gsGw').insertAdjacentHTML('beforeend', c);
+  window.GIF_MS = 6400; window.GIF_H = H;
+  window.gifAt = ms => document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms; });
+  if (Q.has('t')) requestAnimationFrame(() => gifAt(+Q.get('t')));
+  return;
+}
+
+applyLang(lang);
+
+/* ───── background: bokeh + snow ───── */
+(() => { let h=''; const cols=['#5AE0FC','#E2B85A','#8A70FF','#F7DE99','#281F57'];
+  for (let i=0;i<11;i++) h += `<i style="--c:${cols[i%5]};width:${60+(i*37)%90}px;height:${60+(i*37)%90}px;left:${(i*89)%100}%;top:${(i*53)%85}%;--t:${9+(i%4)*3}s;--dx:${(i%2?1:-1)*40}px;--dy:${(i%3-1)*30}px"></i>`;
+  $('#bokeh').innerHTML = h; })();
+function snowField(canvas, count, opts = {}){
+  const x = canvas.getContext('2d'); let W, H, F = [], M = null, next = 90;
+  function size(){ const d = devicePixelRatio || 1, r = canvas.getBoundingClientRect(); W = canvas.width = Math.max(1, r.width*d); H = canvas.height = Math.max(1, r.height*d);
+    const n = RM ? Math.round(count()/4) : count();
+    F = Array.from({length:n}, () => { const z = Math.random(); return {x:Math.random()*W, y:Math.random()*H*.85, r:(.5 + z*1.6)*d*(opts.scale||1), p:Math.random()*6.28, s:.01 + Math.random()*.035, o:(.3 + z*.65)*(opts.alpha||1)}; }); }
+  size(); addEventListener('resize', size);
+  return { size, tick(){ x.clearRect(0,0,W,H); const d = devicePixelRatio || 1;
+    for (const f of F) { if (!RM) f.p += f.s; x.globalAlpha = f.o*(.6 + .4*Math.sin(f.p)); x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fillStyle = '#fff'; x.fill(); }
+    if (!RM && !opts.noMeteor) { if (!M && --next < 0) { M = {x:Math.random()*W*.7, y:Math.random()*H*.35, l:0}; next = 160 + Math.random()*220; }
+      if (M) { M.l += .025; const k = M.l, len = 140*d, hx = M.x + k*380*d, hy = M.y + k*200*d;
+        const g = x.createLinearGradient(hx - len*.88, hy - len*.47, hx, hy); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.9)');
+        x.globalAlpha = Math.sin(Math.PI*Math.min(1, k)); x.strokeStyle = g; x.lineWidth = 1.6*d; x.beginPath(); x.moveTo(hx - len*.88, hy - len*.47); x.lineTo(hx, hy); x.stroke(); if (k >= 1) M = null; } }
+    x.globalAlpha = 1; } };
+}
+const S1 = snowField($('#snow'), () => Math.round(Math.min(320, innerWidth/4)));
+const S2 = snowField($('#ssnow'), () => 40, {alpha:.5, scale:.8, noMeteor:true});
+let storyOpen = false;
+(function frame(){ if (!storyOpen) S1.tick(); else S2.tick(); requestAnimationFrame(frame); })();
+const gOpt = () => ({swags: innerWidth < 700 ? 2 : 4, per: 6, top:4, sag:26, len:16, sw:2.6, berry:3.2, h:110, cls:'bulb'});
+garland($('#garland'), innerWidth, gOpt());
+let gw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - gw) > 40) { gw = innerWidth; garland($('#garland'), innerWidth, gOpt()); } });
+
+/* ───── confetti ───── */
+const cc = $('#confetti'), cx = cc.getContext('2d'); let bits = [], cRun = false;
+function burst(){
+  if (RM) return; const d = devicePixelRatio || 1; cc.width = innerWidth*d; cc.height = innerHeight*d;
+  const r = $('#gift').getBoundingClientRect(), ox = (r.left + r.width/2)*d, oy = (r.top + r.height*.3)*d;
+  for (let i = 0; i < 200; i++) { const a = -Math.PI*(.1+Math.random()*.8), v = (6+Math.random()*13)*d;
+    bits.push({x:ox, y:oy, vx:Math.cos(a)*v, vy:Math.sin(a)*v, w:(5+Math.random()*6)*d, h:(8+Math.random()*8)*d, r:Math.random()*6, vr:(Math.random()-.5)*.4, c:COLORS[i%COLORS.length], l:1, star: i%7===0}); }
+  if (!cRun) { cRun = true; requestAnimationFrame(cTick); }
+}
+function cTick(){ cx.clearRect(0,0,cc.width,cc.height); const d = devicePixelRatio || 1;
+  bits = bits.filter(b => b.l > 0 && b.y < cc.height+40);
+  for (const b of bits) { b.vy += .32*d; b.vx *= .985; b.vy *= .985; b.x += b.vx; b.y += b.vy; b.r += b.vr; b.l -= .0055;
+    cx.save(); cx.globalAlpha = Math.max(0, Math.min(1, b.l*2)); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c;
+    if (b.star) { cx.beginPath(); const s = b.w*.9; for (let k=0;k<8;k++){ const rr = k%2 ? s*.35 : s, a = k*Math.PI/4; cx.lineTo(Math.cos(a)*rr, Math.sin(a)*rr); } cx.fill(); }
+    else { cx.scale(1, Math.cos(b.r*2)); cx.fillRect(-b.w/2, -b.h/2, b.w, b.h); }
+    cx.restore(); }
+  if (bits.length) requestAnimationFrame(cTick); else { cRun = false; cx.clearRect(0,0,cc.width,cc.height); } }
+
+/* ───── story ───── */
+const cards = $$('.card'), story = $('#story'), wrap = $('#wrap');
+$('#bars').innerHTML = cards.map(() => '<div class="pb"><i></i></div>').join('');
+const fills = $$('#bars i');
+let cur = -1, t0 = 0, elapsed = 0, paused = false, raf = 0;
+function setSW(){ document.documentElement.style.setProperty('--sw', story.offsetWidth + 'px'); }
+function countUp(card){
+  card.querySelectorAll('[data-count]').forEach(el => {
+    const to = +el.dataset.count, from = +(el.dataset.from||0), dec = +(el.dataset.dec||0), t1 = performance.now(), D = RM ? 0 : 1100;
+    const step = now => { const k = D ? Math.min(1, (now-t1)/D) : 1, e = 1 - Math.pow(1-k, 3);
+      el.textContent = fmt(from + (to-from)*e, dec, el.dataset.sep); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); });
+}
+function show(i){
+  i = Math.max(0, Math.min(cards.length-1, i));
+  cards.forEach((c, k) => c.classList.toggle('on', k === i));
+  story.classList.toggle('light', cards[i].hasAttribute('data-light'));
+  fills.forEach((f, k) => f.style.width = k < i ? '100%' : '0%');
+  cur = i; elapsed = 0; t0 = performance.now(); countUp(cards[i]);
+  history.replaceState(null, '', location.pathname + '?card=' + (i+1) + (Q.get('lang') ? '&lang=' + lang : ''));
+}
+function loop(now){
+  if (!storyOpen) return;
+  if (!paused) { const ms = +cards[cur].dataset.ms, e = elapsed + (now - t0);
+    fills[cur].style.width = Math.min(100, e/ms*100) + '%';
+    if (e >= ms) { if (cur < cards.length-1) show(cur+1); else { fills[cur].style.width = '100%'; paused = true; setPauseIcon(); } } }
+  raf = requestAnimationFrame(loop);
+}
+function setPause(p){ if (p === paused) return; if (p) elapsed += performance.now() - t0; else t0 = performance.now(); paused = p; setPauseIcon(); }
+function setPauseIcon(){ const b = $('#pauseBtn'); b.textContent = paused ? '▶' : '❚❚'; b.setAttribute('aria-label', paused ? 'Play' : 'Pause'); }
+function openStory(i = 0){
+  storyOpen = true; wrap.classList.add('on'); wrap.setAttribute('aria-hidden', 'false'); paused = false; setPauseIcon(); setSW(); S2.size();
+  show(i); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+}
+function closeStory(){
+  storyOpen = false; wrap.classList.remove('on'); wrap.setAttribute('aria-hidden', 'true');
+  cards.forEach(c => c.classList.remove('on'));
+  $('#scene').classList.remove('opened'); history.replaceState(null, '', location.pathname);
+}
+let opening = false;
+function openGift(){
+  if (opening) return; opening = true;
+  $('#scene').classList.add('opened'); setTimeout(burst, 180);
+  setTimeout(() => { openStory(0); opening = false; }, RM ? 200 : 1800);
+}
+$('#gift').addEventListener('click', openGift);
+$('#gift').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGift(); } });
+$('#openBtn').addEventListener('click', openGift);
+$('#closeBtn').addEventListener('click', e => { e.stopPropagation(); closeStory(); });
+$('#pauseBtn').addEventListener('click', e => { e.stopPropagation(); setPause(!paused); });
+$('#replay').addEventListener('click', e => { e.stopPropagation(); paused = false; setPauseIcon(); show(0); });
+$$('[data-lang]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); store.set('smw-lang', b.dataset.lang); applyLang(b.dataset.lang); if (storyOpen) countUp(cards[cur]); }));
+$('#sPrev').addEventListener('click', () => show(cur-1));
+$('#sNext').addEventListener('click', () => { if (cur < cards.length-1) show(cur+1); });
+wrap.addEventListener('click', e => { if (e.target === wrap) closeStory(); });
+
+let holdT = 0, held = false, downX = 0;
+const taps = $('#taps');
+taps.addEventListener('pointerdown', e => { downX = e.clientX; held = false; holdT = setTimeout(() => { held = true; setPause(true); }, 240); });
+taps.addEventListener('pointerup', () => { clearTimeout(holdT);
+  if (held) { setPause(false); return; }
+  const r = story.getBoundingClientRect();
+  if (downX - r.left < r.width*.3) show(cur-1); else if (cur < cards.length-1) show(cur+1); });
+taps.addEventListener('pointerleave', () => { clearTimeout(holdT); if (held) { held = false; setPause(false); } });
+addEventListener('keydown', e => { if (!storyOpen) return;
+  if (e.key === 'ArrowRight') { if (cur < cards.length-1) show(cur+1); } else if (e.key === 'ArrowLeft') show(cur-1);
+  else if (e.key === ' ') { e.preventDefault(); setPause(!paused); } else if (e.key === 'Escape') closeStory(); });
+addEventListener('resize', () => { if (storyOpen) { setSW(); S2.size(); } });
+document.addEventListener('visibilitychange', () => { if (storyOpen && document.hidden) setPause(true); });
+
+/* deep links: ?card=n opens on that card, ?open skips the box */
+if (Q.has('card')) { $('#scene').classList.add('opened'); openStory((+Q.get('card')||1) - 1); }
+else if (Q.has('open')) openGift();
+})();
+</script>
+</body>
+</html>
