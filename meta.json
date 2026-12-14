@@ -1,0 +1,31 @@
+{
+ "app": "Sky Map: Night Sky & Stars",
+ "flows": [
+  {"channel": "Apple Ads", "term": "star map", "headline": "Point at the sky. Name every star.",
+   "paywall_opens_on": "the annual plan, $39.99, “$3.33 a month · 3 days free”, Save 33%, under the headline “Name every star, every night”",
+   "note": "one question, what they want to find first, then Orion named in their sky view before any price"},
+  {"channel": "Apple Ads", "term": "celestron starsense explorer", "headline": "Your telescope. Tonight’s targets.",
+   "paywall_opens_on": "Three nights free with your telescope: Tonight, Day 2 and Day 3 as a timeline",
+   "note": "skips the telescope question, asks what they will point it at, and shows tonight’s observing score, 92, and the best target before the price"},
+  {"channel": "Apple Ads", "term": "solar walk 2", "headline": "Follow the arrow to any planet.",
+   "paywall_opens_on": "Plus as four tiles: Nova, 15,000+ satellites, Time Travel and the sky event calendar",
+   "note": "asks how they want to see the planets, then the arrow to Saturn, “Raise your phone a little”, before any price"}
+ ],
+ "today": {"text": "every search lands on the same App Store page, “Stargazing AR Finder & Tracker”, and opens the same first launch", "source": "App Store listing; first launch not recorded"},
+ "prices": {"yearly": "$39.99", "monthly": "$4.99", "per_month_on_yearly": "$3.33", "saving": "33%",
+  "tr_yearly": "₺1.499,99", "tr_monthly": "₺249,99", "tr_saving": "50%", "trial": "3 days",
+  "source": "US and Turkish App Store listings (in-app purchases); the 3-day trial on the annual plan from the listing"},
+ "asks": ["What do you want to find first?", "What will you point it at tonight?", "How do you want to see the planets?"],
+ "paywall": {"headline": "Name every star, every night", "uses_answers": true},
+ "rebuild": "each Apple Ads search opens its own first launch: the search’s promise first, one question, a first sighting before any price, and a paywall with the 3 free days and the annual saving written out",
+ "ideas": [
+  {"n": 1, "title": "Ask what they came to find, and say it back", "screen": "One question", "outcome": "CR +10–20%"},
+  {"n": 2, "title": "A first sighting before any price", "screen": "First sighting", "outcome": "CR +5–15%"},
+  {"n": 3, "title": "Tonight’s sky as the reason to start now", "screen": "First sighting", "outcome": "CR +5–10%"},
+  {"n": 4, "title": "Show the 3 free days as a timeline", "screen": "Paywall", "outcome": "CR +8–15%"},
+  {"n": 5, "title": "Make the annual saving plain", "screen": "Paywall", "outcome": "ARPU +5–10%"}
+ ],
+ "outcome": {"purchases": "+10–20%", "arpu": "+5–10%"},
+ "languages": ["en", "tr"],
+ "liveUrl": "https://eddieatadapty.github.io/horus-sky-map-flow-rebuild/"
+}
